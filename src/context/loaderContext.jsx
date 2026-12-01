@@ -1,10 +1,12 @@
 "use client";
+import NavLoader from "@/components/loaders/navLoader";
 import SplashLoader from "@/components/loaders/splashLoader";
 import { createContext, useEffect, useState } from "react";
 
 export const LoaderContext = createContext();
 
 export const LoaderProvider = ({ children }) => {
+  const [isNavLoading, setIsNavLoading] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,8 +21,9 @@ export const LoaderProvider = ({ children }) => {
   }, []);
 
   return (
-    <LoaderContext.Provider value={{ loading }}>
+    <LoaderContext.Provider value={{ isNavLoading, setIsNavLoading, loading }}>
       {children}
+      <NavLoader />
       {loading && <SplashLoader onFinish={() => setLoading(false)} />}
     </LoaderContext.Provider>
   );

@@ -11,6 +11,7 @@ import {
   Roboto,
 } from "next/font/google";
 import { LoaderProvider } from "@/context/loaderContext";
+import { Analytics } from "@vercel/analytics/next";
 
 {
   /* ———————————————————————————————————— fonts config ——— */
@@ -105,7 +106,10 @@ export default function RootLayout({ children }) {
       className={`${bangers.variable} ${rubik.variable} ${blackHan.variable} ${anton.variable} ${bebasNeue.variable} ${roboto.variable} scroll-smooth`}
     >
       <body>
-        <LoaderProvider>{children}</LoaderProvider>
+        <LoaderProvider>
+          {children}
+          <Analytics />
+        </LoaderProvider>
       </body>
     </html>
   );

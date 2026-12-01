@@ -1,5 +1,6 @@
 import { LoaderContext } from "@/context/loaderContext";
 import { motion, useInView } from "framer-motion";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useEffect, useContext, use } from "react";
 import CountUp from "react-countup";
@@ -17,6 +18,8 @@ import {
   SiSocketdotio,
   SiTailwindcss,
 } from "react-icons/si";
+
+const MotionLink = motion.create(Link);
 
 export default function Nexus({ statsInView }) {
   const [count, setCount] = useState({
@@ -37,7 +40,7 @@ export default function Nexus({ statsInView }) {
     once: true,
     amount: 0.2,
   });
-  const { loading } = useContext(LoaderContext);
+  const { loading, setIsNavLoading } = useContext(LoaderContext);
   const router = useRouter();
 
   useEffect(() => {
@@ -392,14 +395,15 @@ export default function Nexus({ statsInView }) {
         >
           Community Feedback
         </motion.p>
-        <motion.button
+        <MotionLink
           variants={cardVariants}
-          onClick={() => router.push("/nexusCommunityFeedback")}
+          href="/nexusCommunityFeedback"
+          onClick={() => setIsNavLoading(true)}
           className="cursor-pointer flex items-center gap-2 hover:brightness-90 active:brightness-90"
         >
           <p className="uppercase text-sm text-muted whitespace-nowrap">All</p>
           <BiChevronRight className="text-sm text-muted shrink-0" />
-        </motion.button>
+        </MotionLink>
       </div>
 
       {loading ? null : userLoading || feedbackLoading ? (

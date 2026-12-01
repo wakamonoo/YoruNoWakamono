@@ -7,6 +7,9 @@ import { FaQuoteLeft } from "react-icons/fa";
 import Masonry from "react-masonry-css";
 import { motion } from "framer-motion";
 import { LoaderContext } from "@/context/loaderContext";
+import Link from "next/link";
+
+const MotionLink = motion.create(Link);
 
 export default function NexusCommunityFeedback() {
   const [nexusUsers, setNexusUsers] = useState([]);
@@ -14,8 +17,11 @@ export default function NexusCommunityFeedback() {
   const [userLoading, setUserLoading] = useState(true);
   const [feedbackLoading, setFeedbackLoading] = useState(true);
   const feedBackNumbers = useRef(new Map());
-  const { loading } = useContext(LoaderContext);
-  const router = useRouter();
+  const { loading, setIsNavLoading } = useContext(LoaderContext);
+
+  useEffect(() => {
+    setIsNavLoading(false);
+  }, []);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -124,14 +130,15 @@ export default function NexusCommunityFeedback() {
       className="p-8 md:p-16 lg:px-32 xl:px-72"
     >
       <div>
-        <motion.button
+        <MotionLink
           variants={cardVariants}
-          onClick={() => router.back()}
+          href="/"
+          onClick={() => setIsNavLoading(true)}
           className="cursor-pointer flex items-center gap-2 hover:brightness-90 active:brightness-90"
         >
           <BiLeftArrow className="text-sm text-muted shrink-0" />
           <p className="uppercase text-sm text-muted whitespace-nowrap">Back</p>
-        </motion.button>
+        </MotionLink>
       </div>
       <motion.div
         variants={itemVariants}

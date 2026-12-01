@@ -8,8 +8,16 @@ import Aibou from "@/components/layout/aibou";
 import Activity from "@/components/sections/activitySection";
 import Portfolio from "@/components/sections/portfolioSection";
 import NavMenu from "@/components/layout/navMenu";
+import { useContext, useEffect } from "react";
+import { LoaderContext } from "@/context/loaderContext";
 
 export default function Home() {
+  const { setIsNavLoading } = useContext(LoaderContext);
+
+  useEffect(() => {
+    setIsNavLoading(false);
+  }, []);
+
   return (
     <main>
       <NavMenu />
